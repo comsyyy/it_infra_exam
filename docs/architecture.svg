@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Digital Storemesh production Docker Compose architecture</title>
+  <desc id="desc">Users reach Nginx on port 80. Nginx routes to React, Django, static files, and media files. Django queries PostgreSQL on a private internal network. Named volumes persist database, static, and media data.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ee7b7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a5b4fc"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1040" fill="url(#bg)"/>
+  <text x="56" y="54" fill="#e5e7eb" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700">Digital Storemesh — Production Container Architecture</text>
+  <text x="56" y="84" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">IT Infrastructure Developer Qualification Test v1.3 · Nginx edge, React UI, Django API, PostgreSQL 15.2</text>
+
+  <g filter="url(#shadow)">
+    <rect x="56" y="130" width="230" height="96" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="171" y="172" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Users / Browsers</text>
+    <text x="171" y="198" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">HTTP to host port 80</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="56" y="250" width="230" height="96" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="171" y="292" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">External APIs</text>
+    <text x="171" y="318" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Optional outbound calls</text>
+  </g>
+
+  <rect x="320" y="118" width="1224" height="860" rx="24" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="348" y="150" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Docker host · Compose project storemesh</text>
+
+  <rect x="348" y="172" width="1168" height="430" rx="20" fill="#082f49" fill-opacity="0.45" stroke="#38bdf8" stroke-dasharray="8 6" stroke-width="2"/>
+  <text x="372" y="200" fill="#7dd3fc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">frontend_net · public edge bridge</text>
+
+  <g filter="url(#shadow)">
+    <rect x="372" y="230" width="250" height="150" rx="16" fill="#164e63" stroke="#22d3ee" stroke-width="2"/>
+    <text x="497" y="278" text-anchor="middle" fill="#ecfeff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Nginx 1.27</text>
+    <text x="497" y="306" text-anchor="middle" fill="#a5f3fc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Reverse proxy · published :80</text>
+    <text x="497" y="330" text-anchor="middle" fill="#a5f3fc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Only service exposed to host</text>
+    <text x="497" y="354" text-anchor="middle" fill="#a5f3fc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Read-only config and volumes</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="700" y="230" width="250" height="150" rx="16" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+    <text x="825" y="278" text-anchor="middle" fill="#eff6ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">React.js</text>
+    <text x="825" y="306" text-anchor="middle" fill="#dbeafe" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Frontend container · :3000</text>
+    <text x="825" y="330" text-anchor="middle" fill="#dbeafe" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">SPA served internally</text>
+    <text x="825" y="354" text-anchor="middle" fill="#dbeafe" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Calls /api/health/ via Nginx</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1028" y="230" width="448" height="150" rx="16" fill="#065f46" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="1252" y="278" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Django 4.2 + Gunicorn</text>
+    <text x="1252" y="306" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Backend API · :8000 · non-root appuser</text>
+    <text x="1252" y="330" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Member of frontend_net and backend_net</text>
+    <text x="1252" y="354" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">/api/health/ · /admin/ · writes static/media</text>
+  </g>
+
+  <rect x="1028" y="430" width="448" height="148" rx="18" fill="#3f1d0b" fill-opacity="0.5" stroke="#fb923c" stroke-dasharray="8 6" stroke-width="2"/>
+  <text x="1052" y="456" fill="#fdba74" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">backend_net · internal: true · no host ports</text>
+  <g filter="url(#shadow)">
+    <rect x="1068" y="474" width="368" height="82" rx="14" fill="#9a3412" stroke="#fdba74" stroke-width="2"/>
+    <text x="1252" y="508" text-anchor="middle" fill="#fff7ed" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">PostgreSQL 15.2</text>
+    <text x="1252" y="534" text-anchor="middle" fill="#ffedd5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">postgres:15.2-alpine · pg_isready healthcheck</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="372" y="640" width="280" height="108" rx="16" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="512" y="684" text-anchor="middle" fill="#eef2ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">static_volume</text>
+    <text x="512" y="712" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Django collectstatic → Nginx /static/</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="684" y="640" width="280" height="108" rx="16" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="824" y="684" text-anchor="middle" fill="#eef2ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">media_volume</text>
+    <text x="824" y="712" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Django uploads → Nginx /media/</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1068" y="640" width="368" height="108" rx="16" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="1252" y="684" text-anchor="middle" fill="#eef2ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">postgres_data</text>
+    <text x="1252" y="712" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Persistent PostgreSQL data directory</text>
+  </g>
+
+  <text x="348" y="800" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Data flow: Browser → Nginx:80 → React:3000 or Django:8000 → PostgreSQL. Static and media files move through named volumes.</text>
+  <text x="348" y="828" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Security: only Nginx is published; the database stays on an internal network; secrets come from .env; restart policy is unless-stopped.</text>
+  <text x="348" y="868" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Legend: cyan = edge HTTP · green = application traffic · amber = optional external integrations · indigo = persistent volumes</text>
+  <text x="348" y="930" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">React talks to Django only through Nginx. Django is the sole bridge between the public edge network and the private database network.</text>
+
+  <path d="M286 178 H372" stroke="#7dd3fc" stroke-width="3" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M622 280 H700" stroke="#7dd3fc" stroke-width="3" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M497 380 V408 H1252 V380" stroke="#6ee7b7" stroke-width="3" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M1252 380 V474" stroke="#6ee7b7" stroke-width="3" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M450 380 V640" stroke="#a5b4fc" stroke-width="3" fill="none" marker-end="url(#arrowIndigo)"/>
+  <path d="M560 380 V620 H824 V640" stroke="#a5b4fc" stroke-width="3" fill="none" marker-end="url(#arrowIndigo)"/>
+  <path d="M1252 556 V640" stroke="#a5b4fc" stroke-width="3" fill="none" marker-end="url(#arrowIndigo)"/>
+  <path d="M286 298 H330 V620 H1252 V380" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#arrowAmber)"/>
+</svg>
